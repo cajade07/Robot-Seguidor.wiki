@@ -1,12 +1,19 @@
 #define M1A 19 //Motor 1A
+
 #define M1B 18 //Motor 1B
+
 #define M2A 17 //Motor 2A
 
 #define M2B 16 //Motor 2B
+
 #define PIN_PWM 11 //Modulacion por ancho de pulso – Emular salida analogica con salida digital
+
 #define VEL 100 //Velocidad
+
 #define S1 0 //IZQ
+
 #define S2 1 //DER
+
 #define _UMBRAL_ 200 //Umbral de los sensores
 unsigned long timeserial;
 void setup (){
@@ -24,6 +31,7 @@ void loop()
 {
 
 byte SDER = (analogRead(S1)> _UMBRAL_ )?0:1;
+
 byte SIZQ = (analogRead(S2)> _UMBRAL_ )?0:1;
 
 if(SDER && SIZQ)
@@ -40,13 +48,21 @@ IZQ(0);
 else
 
 ADE(0);
+
 if(millis() – timeserial > 500){
+
 timeserial = millis();
+
 Serial.print(“Sensor1: “);
+
 //Serial.print(SDER);
+
 Serial.print(analogRead(S1));
+
 Serial.print(” Sensor2: “);
+
 //Serial.println(SIZQ);
+
 Serial.println(analogRead(S2));
 }
 
@@ -55,36 +71,50 @@ void ATR(uint16_t time){
 digitalWrite(M1A, HIGH);
 
 digitalWrite(M1B, LOW);
+
 digitalWrite(M2A, HIGH);
+
 digitalWrite(M2B, LOW);
+
 delay(time);
 }
 void ADE(uint16_t time){
+
 digitalWrite(M1A, LOW);
+
 digitalWrite(M1B, HIGH);
+
 digitalWrite(M2A, LOW);
+
 digitalWrite(M2B, HIGH);
 
 delay(time);
 
 }
 void DER(uint16_t time){
+
 //Llanta Izquierda
 
 digitalWrite(M1A, HIGH);
+
 digitalWrite(M1B, LOW);
 
 //llanta Derecha
 
 digitalWrite(M2A, LOW);
+
 digitalWrite(M2B, HIGH);
+
 delay(time);
 }
 void IZQ(uint16_t time){
+
 //Llanta Izquierda
 
 digitalWrite(M1A, LOW);
+
 digitalWrite(M1B, HIGH);
+
 //Llanta Derecha
 
 digitalWrite(M2A, HIGH);
@@ -94,10 +124,15 @@ delay(time);
 
 }
 void STOP(uint16_t time){
+
 digitalWrite(M1A, LOW);
+
 digitalWrite(M1B, LOW);
+
 digitalWrite(M2A, LOW);
+
 digitalWrite(M2B, LOW);
+
 delay(time);
 
 }
